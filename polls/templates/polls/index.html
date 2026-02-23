@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+    <title>Polls Home</title>
+</head>
+
+<body>
+
+<!-- ⭐ MOST POPULAR POLL -->
+{% if most_popular %}
+    <h2>🔥 Most Popular Poll</h2>
+    <p>
+        <a href="{% url 'polls:detail' most_popular.id %}">
+            {{ most_popular.question_text }}
+        </a>
+    </p>
+    <hr>
+{% endif %}
+
+<!-- ⭐ ALL POLLS LIST -->
+{% if latest_question_list %}
+    <ul>
+    {% for question in latest_question_list %}
+        <li>
+            <a href="{% url 'polls:detail' question.id %}">
+                {{ question.question_text }}
+            </a>
+            <p>Total votes: {{ question.total_votes|default:0 }}</p>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No polls are available.</p>
+{% endif %}
+
+</body>
+</html>

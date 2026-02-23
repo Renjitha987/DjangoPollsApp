@@ -1,0 +1,20 @@
+li a {
+    color: rgba(226, 219, 219, 0.367);
+}
+
+li a:hover {
+    color: red;
+}
+
+ul {
+    list-style: none;
+}
+
+li a {
+    font-size: 20px;
+}
+
+body {
+    background: url("polls/static/polls/images/3.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
